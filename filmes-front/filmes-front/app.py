@@ -59,6 +59,9 @@ def home():
 def criar_filme():
     data = request.json
     filme = Filme(titulo=data["titulo"], genero=data["genero"], ano=data["ano"], sinopse=data["sinopse"])
+    db.commit()
+    db.flush()
+    print("Id:", filme.id)
     return jsonify({"id": filme.id})
 
 # FILMES - GET
@@ -132,6 +135,8 @@ def criar_avaliacao():
     if not filme or not usuario:
         return {"error": "Filme ou Usuário inválido"}, 400
     avaliacao = Avaliacao(nota=data["nota"], comentario=data["comentario"], filme=filme, usuario=usuario)
+    db.commit()
+    db.flush()
     return jsonify({"id": avaliacao.id})
 
 #AVALIACOES - GET
@@ -160,6 +165,8 @@ def listar_avaliacoes():
 def criar_categoria():
     data = request.json
     categoria = Categoria(nome=data["nome"])
+    db.commit()
+    db.flush()
     return jsonify({"id": categoria.id})
 
 #CATEGORIAS - GET
@@ -189,6 +196,8 @@ def criar_autor():
     if not filme:
         return {"error": "Filme inválido"}, 400
     autor = Autor(nome=data["nome"], filme=filme, biografia=data["biografia"])
+    db.commit()
+    db.flush()
     return jsonify({"id": autor.id})
 
 #AUTORES - GET
@@ -211,4 +220,4 @@ def listar_autores():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=True, host="0.0.0.0")

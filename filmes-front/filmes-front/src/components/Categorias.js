@@ -50,7 +50,7 @@ export default function Categorias() {
       <ul>
         {categorias.map((c) => (
           <li key={c.id}>
-            <b>{c.nome}</b> — Filmes: {c.filmes.length > 0 ? c.filmes.join(", ") : "Nenhum"}
+            <b>{c.nome}</b> 
           </li>
         ))}
       </ul>
